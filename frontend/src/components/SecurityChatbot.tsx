@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { Bot, Send, Sparkles, User } from 'lucide-react';
+import { Bot, Send, User } from 'lucide-react';
 import type { ChatMessage, DetectionResult } from '../types';
 import { sendChat } from '../services/api';
 
@@ -47,10 +47,6 @@ export default function SecurityChatbot({ result, resetKey }: Props) {
   const submit = async (text = input) => {
     const content = text.trim();
     if (!content || loading) return;
-    if (content.length > 500) {
-      setMessages((current) => [...current, { role: 'assistant', content: 'Pertanyaan terlalu panjang. Ringkas menjadi maksimal 500 karakter.' }]);
-      return;
-    }
     const next = [...messages, { role: 'user' as const, content }];
     setMessages(next);
     setInput('');
@@ -68,7 +64,7 @@ export default function SecurityChatbot({ result, resetKey }: Props) {
   const prompts = ['Bagaimana cara verifikasi e-KYC aman?', 'Ciri penipuan voice cloning?', 'Kenapa hasil ini bisa keliru?'];
 
   return (
-    <div className="flex h-[520px] sm:h-[620px] lg:h-[680px] flex-col rounded-card border border-warm-mist bg-soft-paper shadow-card">
+    <div className="flex h-[460px] sm:h-[540px] lg:h-[calc(100vh-7.5rem)] lg:max-h-[760px] lg:min-h-[560px] flex-col overflow-hidden rounded-card border border-warm-mist bg-soft-paper shadow-card">
       {/* Header */}
       <div className="flex items-center gap-2.5 border-b border-warm-mist bg-parchment/60 px-4 py-3 sm:px-5 sm:py-4">
         <div className="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-btn bg-deep-teal-light text-deep-teal border border-deep-teal/20">
@@ -77,8 +73,8 @@ export default function SecurityChatbot({ result, resetKey }: Props) {
         <div>
           <div className="flex items-center gap-2">
             <p className="text-xs sm:text-sm font-bold text-ink">Asisten Forensik AI</p>
-            <span className="flex items-center gap-1 rounded-full bg-soft-paper px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-deep-teal border border-warm-mist">
-              <Sparkles className="h-3 w-3" /> Penasihat Keamanan
+            <span className="rounded-full bg-soft-paper px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold text-deep-teal border border-warm-mist">
+              Penasihat Keamanan
             </span>
           </div>
           <p className="text-[10px] sm:text-[11px] text-graphite">Analisis mitigasi risiko social engineering & e-KYC</p>
