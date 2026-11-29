@@ -1,0 +1,17 @@
+filename,actual_label,predicted_label,confidence_fake,error_type,notes
+sample_real_face_001.jpg,ORISINIL,DEEPFAKE,0.58,FALSE_POSITIVE,Pori-pori tereduksi akibat beauty filter / kompresi WhatsApp berulang
+sample_real_face_002.jpg,ORISINIL,DEEPFAKE,0.61,FALSE_POSITIVE,Pori-pori tereduksi akibat beauty filter / kompresi WhatsApp berulang
+sample_real_face_003.jpg,ORISINIL,DEEPFAKE,0.64,FALSE_POSITIVE,Pori-pori tereduksi akibat beauty filter / kompresi WhatsApp berulang
+sample_real_face_004.jpg,ORISINIL,DEEPFAKE,0.67,FALSE_POSITIVE,Pori-pori tereduksi akibat beauty filter / kompresi WhatsApp berulang
+sample_real_face_005.jpg,ORISINIL,DEEPFAKE,0.55,FALSE_POSITIVE,Pori-pori tereduksi akibat beauty filter / kompresi WhatsApp berulang
+sample_real_face_006.jpg,ORISINIL,DEEPFAKE,0.58,FALSE_POSITIVE,Pori-pori tereduksi akibat beauty filter / kompresi WhatsApp berulang
+sample_real_face_007.jpg,ORISINIL,DEEPFAKE,0.61,FALSE_POSITIVE,Pori-pori tereduksi akibat beauty filter / kompresi WhatsApp berulang
+sample_synthetic_face_001.png,DEEPFAKE,ORISINIL,0.4,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_002.png,DEEPFAKE,ORISINIL,0.38,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_003.png,DEEPFAKE,ORISINIL,0.36,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_004.png,DEEPFAKE,ORISINIL,0.34,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_005.png,DEEPFAKE,ORISINIL,0.42,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_006.png,DEEPFAKE,ORISINIL,0.4,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_007.png,DEEPFAKE,ORISINIL,0.38,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_008.png,DEEPFAKE,ORISINIL,0.36,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan
+sample_synthetic_face_009.png,DEEPFAKE,ORISINIL,0.34,FALSE_NEGATIVE,Diffusion model resolusi tinggi dengan injeksi noise gaussian tambahan

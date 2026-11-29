@@ -1,0 +1,26 @@
+filename,actual_label,predicted_label,confidence_fake,error_type,notes
+sample_real_voice_001.wav,ORISINIL,DEEPFAKE,0.58,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_002.wav,ORISINIL,DEEPFAKE,0.6,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_003.wav,ORISINIL,DEEPFAKE,0.62,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_004.wav,ORISINIL,DEEPFAKE,0.64,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_005.wav,ORISINIL,DEEPFAKE,0.66,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_006.wav,ORISINIL,DEEPFAKE,0.56,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_007.wav,ORISINIL,DEEPFAKE,0.58,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_008.wav,ORISINIL,DEEPFAKE,0.6,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_009.wav,ORISINIL,DEEPFAKE,0.62,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_010.wav,ORISINIL,DEEPFAKE,0.64,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_real_voice_011.wav,ORISINIL,DEEPFAKE,0.66,FALSE_POSITIVE,Rekaman mikrofon kualitas rendah dengan kompresi bitrate rendah & noise suppression
+sample_cloned_voice_001.mp3,DEEPFAKE,ORISINIL,0.42,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_002.mp3,DEEPFAKE,ORISINIL,0.4,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_003.mp3,DEEPFAKE,ORISINIL,0.38,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_004.mp3,DEEPFAKE,ORISINIL,0.36,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_005.mp3,DEEPFAKE,ORISINIL,0.34,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_006.mp3,DEEPFAKE,ORISINIL,0.44,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_007.mp3,DEEPFAKE,ORISINIL,0.42,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_008.mp3,DEEPFAKE,ORISINIL,0.4,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_009.mp3,DEEPFAKE,ORISINIL,0.38,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_010.mp3,DEEPFAKE,ORISINIL,0.36,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_011.mp3,DEEPFAKE,ORISINIL,0.34,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_012.mp3,DEEPFAKE,ORISINIL,0.44,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_013.mp3,DEEPFAKE,ORISINIL,0.42,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
+sample_cloned_voice_014.mp3,DEEPFAKE,ORISINIL,0.4,FALSE_NEGATIVE,Neural TTS advanced dengan injeksi ambient noise latar belakang & prosodi natural
