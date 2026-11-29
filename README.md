@@ -6,14 +6,14 @@
 
 ## Fitur Utama
 
-- Deteksi gambar **ORISINIL** atau **DEEPFAKE** melalui model vision pretrained.
-- Deteksi audio **ORISINIL** atau **DEEPFAKE** melalui model Wav2Vec2 pretrained.
+- Deteksi gambar **ORISINIL** atau **DEEPFAKE** melalui *ensemble* model vision *pretrained* (`umm-maybe/AI-image-detector`), analisis forensik (FFT, *noise residual*, warna, ELA), dan dukungan metadata EXIF kamera.
+- Deteksi audio **ORISINIL** atau **DEEPFAKE** melalui *ensemble* model Wav2Vec2 *pretrained* (`MelodyMachine/Deepfake-audio-detection-V2`) dan analisis heuristik akustik.
 - Visualisasi **Error Level Analysis (ELA)** untuk gambar.
 - Visualisasi **Mel-Spectrogram** untuk audio.
-- Rekaman suara langsung dari browser menggunakan `MediaRecorder API`.
+- Rekaman suara langsung dari browser menggunakan `MediaRecorder API` dengan konversi otomatis ke format `.wav` (16-bit PCM) di sisi klien.
 - Halaman **Simulasi Probabilitas** untuk mempelajari pembentukan skor Deepfake/Orisinil secara interaktif tanpa mengunggah atau merekam media.
 - Penjelasan tahap model untuk media gambar dan audio, contoh kasus, istilah probabilitas, dan confidence.
-- Asisten keamanan berbasis OpenRouter dengan sistem fallback model gratis.
+- Asisten keamanan berbasis OpenRouter dengan *retry* otomatis, daftar model *fallback* gratis, serta *local fallback* jika layanan eksternal antre.
 - Riwayat chat berbasis state frontend; aplikasi tidak menggunakan database.
 - Skrip evaluasi batch untuk gambar dan audio.
 
@@ -66,6 +66,9 @@ sintesa/
 │   ├── evaluate_audio.py
 │   ├── dataset/
 │   └── results/
+├── designui.md
+├── MEKANISME_DETEKSI_GAMBAR.md
+├── MEKANISME_DETEKSI_AUDIO.md
 ├── PLAN.md
 └── README.md
 ```
@@ -99,7 +102,7 @@ OPENROUTER_BASE_URL=https://openrouter.ai/api/v1/chat/completions
 OPENROUTER_PRIMARY_MODEL=meta-llama/llama-3.3-70b-instruct:free
 OPENROUTER_FALLBACK_MODELS=google/gemini-2.0-flash-exp:free,openrouter/free
 
-IMAGE_MODEL_ID=dima806/deepfake_vs_real_image_detection
+IMAGE_MODEL_ID=umm-maybe/AI-image-detector
 AUDIO_MODEL_ID=MelodyMachine/Deepfake-audio-detection-V2
 
 MAX_FILE_SIZE_MB=10

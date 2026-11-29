@@ -83,7 +83,7 @@ Detektor gambar berada di:
 Model yang digunakan secara default adalah:
 
 ```text
-dima806/deepfake_vs_real_image_detection
+umm-maybe/AI-image-detector
 ```
 
 Model dipilih melalui variabel `IMAGE_MODEL_ID` pada `backend/app/config.py`.
@@ -118,17 +118,16 @@ Proses normalisasi label dilakukan berdasarkan kata pada nama label asli, misaln
 - Label yang mengandung `real`, `authentic`, atau `original` menjadi `ORISINIL`.
 - Label yang mengandung `fake`, `deepfake`, atau `synthetic` menjadi `DEEPFAKE`.
 
-Dua nilai probabilitas digabung menjadi:
+Dua nilai probabilitas dari model *neural network* digabung dengan analisis forensik multi-modal (spektrum frekuensi 2D FFT, *noise residual*, saturasi warna, skor ELA, serta pengecekan metadata EXIF kamera asli `Make`/`Model` sebagai sinyal pendukung orisinalitas):
 
-- Probabilitas `ORISINIL`
-- Probabilitas `DEEPFAKE`
+- Bobot *ensemble*: **82%** skor model *neural network* + **18%** skor forensik.
+- Jika terdapat metadata EXIF kamera asli dan model tidak sangat yakin *deepfake* (`< 0.75`), skor *deepfake* dikurangi `0.08` untuk mencegah *false-positive* pada foto kamera asli.
+- Nilai probabilitas dinormalisasi agar jumlah `ORISINIL` + `DEEPFAKE` = 100%.
 
-Kemudian nilai probabilitas dinormalisasi agar jumlah keduanya mendekati 1 atau 100%.
+Prediksi ditentukan dengan ambang batas seimbang:
 
-Prediksi ditentukan dari kategori dengan nilai terbesar:
-
-- Jika probabilitas `DEEPFAKE` lebih besar, hasilnya `DEEPFAKE`.
-- Jika probabilitas `ORISINIL` lebih besar, hasilnya `ORISINIL`.
+- Jika probabilitas `DEEPFAKE >= 0.55` (55%), hasilnya `DEEPFAKE`.
+- Jika di bawah `0.55`, hasilnya `ORISINIL`.
 
 ## 7. Penentuan Tingkat Risiko
 
@@ -249,7 +248,7 @@ Risiko: RENDAH
 
 Backend kemudian mengirim konteks tersebut bersama pesan pengguna ke API OpenRouter.
 
-Satu permintaan dapat mencoba model utama lalu model fallback apabila model utama gagal.
+Satu permintaan dapat mencoba model utama lalu daftar model *fallback* gratis (dengan *retry* otomatis saat terjadi HTTP `429`), serta menghasilkan jawaban singkat (maksimal 60–80 kata dalam 2–3 poin penting). Jika seluruh layanan eksternal sedang antre, backend mengembalikan ringkasan *local fallback* berbasis konteks deteksi.
 
 ## 13. Munculnya Output pada Assistant
 
