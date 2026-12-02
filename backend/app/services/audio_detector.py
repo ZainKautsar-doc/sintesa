@@ -149,11 +149,14 @@ class AudioDetector:
 
         raw_fake_score = probabilities["DEEPFAKE"]
 
-        # 4. Fusi Skor Forensik Akustik & Neural Model (seimbang agar rekaman mikrofon browser tidak false-positive)
-        if heuristics["tts_suspect"] and raw_fake_score >= 0.35:
-            combined_fake = (0.80 * raw_fake_score) + (0.20 * min(1.0, boost))
+        # 4. Fusi Skor Forensik Akustik & Neural Model
+        # Jika >= 2 indikator kuat AI/TTS terdeteksi bersamaan (boost >= 0.60), beri bobot forensik dominan
+        if boost >= 0.60:
+            combined_fake = max(raw_fake_score, 0.50 + (0.40 * min(1.0, boost)))
+        elif heuristics["tts_suspect"] and raw_fake_score >= 0.35:
+            combined_fake = (0.65 * raw_fake_score) + (0.35 * min(1.0, boost))
         else:
-            combined_fake = (0.90 * raw_fake_score) + (0.10 * min(1.0, boost))
+            combined_fake = (0.85 * raw_fake_score) + (0.15 * min(1.0, boost))
 
         final_fake = float(np.clip(combined_fake, 0.01, 0.99))
         final_real = 1.0 - final_fake
@@ -163,8 +166,8 @@ class AudioDetector:
             "DEEPFAKE": round(final_fake, 4),
         }
 
-        # Ambang batas seimbang: tetapkan DEEPFAKE hanya jika probabilitas >= 0.65
-        prediction = "DEEPFAKE" if probabilities["DEEPFAKE"] >= 0.65 else "ORISINIL"
+        # Ambang batas seimbang: tetapkan DEEPFAKE jika probabilitas >= 0.55
+        prediction = "DEEPFAKE" if probabilities["DEEPFAKE"] >= 0.55 else "ORISINIL"
         return prediction, probabilities[prediction], probabilities
 
 

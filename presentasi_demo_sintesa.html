@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Script Presentasi & Demo SINTESA — 3 Pembicara</title>
+  <style>
+    :root {
+      --parchment: #faf8f5;
+      --soft-paper: #fdfbfa;
+      --warm-mist: #d1d1cd;
+      --ash: #92918b;
+      --graphite: #72706b;
+      --ink: #27251e;
+      --deep-teal: #016a71;
+      --deep-teal-light: #e6f3f4;
+      --emerald-bg: #f0fdf4;
+      --emerald-text: #15803d;
+      --amber-bg: #fffbeb;
+      --amber-text: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--parchment);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header.hero {
+      background: var(--soft-paper);
+      border: 1px solid var(--warm-mist);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 12px -2px rgba(39, 37, 30, 0.05);
+      margin-bottom: 24px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--warm-mist);
+      background: var(--parchment);
+      color: var(--graphite);
+    }
+
+    .badge.teal {
+      background: var(--deep-teal-light);
+      color: var(--deep-teal);
+      border-color: rgba(1, 106, 113, 0.25);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--graphite);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      position: sticky;
+      top: 12px;
+      z-index: 20;
+      background: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border: 1px solid var(--warm-mist);
+      border-radius: 12px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 14px;
+      border: 1px solid var(--warm-mist);
+      background: var(--soft-paper);
+      color: var(--graphite);
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      color: var(--ink);
+      border-color: var(--graphite);
+    }
+
+    button.active {
+      background: var(--deep-teal);
+      color: #ffffff;
+      border-color: var(--deep-teal);
+    }
+
+    button.print-btn {
+      background: var(--parchment);
+      color: var(--ink);
+    }
+
+    .checklist-card {
+      background: var(--soft-paper);
+      border: 1px solid var(--warm-mist);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .checklist-card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--parchment);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--warm-mist);
+    }
+
+    .speaker-section {
+      background: var(--soft-paper);
+      border: 1px solid var(--warm-mist);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px -2px rgba(39, 37, 30, 0.04);
+    }
+
+    .speaker-section.hidden {
+      display: none;
+    }
+
+    .speaker-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--warm-mist);
+    }
+
+    .speaker-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--deep-teal);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .speaker-title h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .speaker-title p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--graphite);
+    }
+
+    .duration-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--deep-teal-light);
+      color: var(--deep-teal);
+    }
+
+    .cue-block {
+      margin-bottom: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--parchment);
+      border: 1px solid var(--warm-mist);
+    }
+
+    .cue-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .cue-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .tag-action {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid rgba(180, 83, 9, 0.25);
+    }
+
+    .tag-talk {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+    }
+
+    .step-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .action-note {
+      font-size: 13px;
+      color: var(--graphite);
+      margin: 0 0 10px;
+      padding-left: 10px;
+      border-left: 3px solid var(--deep-teal);
+    }
+
+    .script-text {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+      background: var(--soft-paper);
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(209, 209, 205, 0.7);
+    }
+
+    .transition-note {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--deep-teal);
+    }
+
+    @media print {
+      .toolbar { display: none; }
+      body { background: #ffffff; }
+      .speaker-section { break-inside: avoid; box-shadow: none; }
+      .speaker-section.hidden { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge-row">
+        <span class="badge teal">SINTESA — Defensive AI</span>
+        <span class="badge">3 Pembicara (Dibagi Rata)</span>
+        <span class="badge">Total Estimasi: ± 10–12 Menit</span>
+      </div>
+      <h1>Script Presentasi &amp; Live Demo Website SINTESA</h1>
+      <p class="subtitle">
+        Sistem Identifikasi Rekayasa Suara &amp; Citra (Deteksi Gambar, Deteksi Audio, Simulasi Probabilitas, dan Asisten Forensik AI).
+      </p>
+    </header>
+
+    <div class="toolbar">
+      <div class="filter-group">
+        <button class="active" onclick="filterSpeaker('all', this)">Semua Pembicara</button>
+        <button onclick="filterSpeaker('p1', this)">Pembicara 1</button>
+        <button onclick="filterSpeaker('p2', this)">Pembicara 2</button>
+        <button onclick="filterSpeaker('p3', this)">Pembicara 3</button>
+      </div>
+      <button class="print-btn" onclick="window.print()">Cetak / Simpan PDF</button>
+    </div>
+
+    <section class="checklist-card">
+      <h2>Checklist Persiapan Sebelum Demo</h2>
+      <div class="checklist-grid">
+        <label class="check-item"><input type="checkbox" /> Backend FastAPI aktif di <code>localhost:8000</code></label>
+        <label class="check-item"><input type="checkbox" /> Frontend React aktif di <code>localhost:5173</code></label>
+        <label class="check-item"><input type="checkbox" /> Siapkan 1 foto kamera asli &amp; 1 gambar AI/deepfake</label>
+        <label class="check-item"><input type="checkbox" /> Siapkan 1 audio deepfake/TTS &amp; izinkan mikrofon browser</label>
+      </div>
+    </section>
+
+    <!-- PEMBICARA 1 -->
+    <article class="speaker-section" data-speaker="p1">
+      <div class="speaker-header">
+        <div class="speaker-title">
+          <div class="avatar">P1</div>
+          <div>
+            <h2>Pembicara 1 — Pembukaan, Konsep &amp; Simulasi</h2>
+            <p>Latar belakang masalah, arsitektur sistem, Beranda, dan halaman Simulasi Probabilitas</p>
+          </div>
+        </div>
+        <span class="duration-pill">Durasi: ± 3.5 – 4 Menit</span>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-action">Aksi Layar</span>
+          <span class="step-name">1. Tampilkan Halaman Beranda (http://localhost:5173)</span>
+        </div>
+        <p class="action-note">Arahkan kursor pada judul SINTESA, status "Online" di kanan atas, dan kartu fitur utama.</p>
+        <p class="script-text">
+          "Selamat pagi/siang rekan-rekan dan Bapak/Ibu sekalian. Kami akan mempresentasikan <strong>SINTESA</strong> — Sistem Identifikasi Rekayasa Suara dan Citra.
+          Saat ini, ancaman <em>social engineering</em> dan penipuan <em>e-KYC</em> menggunakan gambar buatan AI maupun <em>voice cloning</em> semakin marak.
+          SINTESA hadir sebagai aplikasi <em>Defensive AI</em> yang membantu pengguna memeriksa keaslian media gambar dan audio secara cepat, sekaligus memberikan panduan mitigasi risiko."
+        </p>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-talk">Penjelasan Singkat</span>
+          <span class="step-name">2. Arsitektur Aplikasi</span>
+        </div>
+        <p class="script-text">
+          "Secara arsitektur, antarmuka SINTESA dibangun menggunakan <strong>React dan Tailwind CSS</strong> yang responsif.
+          Di sisi <em>backend</em>, kami menggunakan <strong>FastAPI</strong> yang menjalankan dua model <em>deep learning</em> lokal dari Hugging Face — yaitu model Vision untuk gambar dan model Wav2Vec2 untuk audio — yang dipadukan dengan analisis forensik sinyal serta asisten keamanan berbasis LLM OpenRouter."
+        </p>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-action">Aksi Layar</span>
+          <span class="step-name">3. Klik Tab "Simulasi" &amp; Demo Interaktif</span>
+        </div>
+        <p class="action-note">Buka menu <strong>Simulasi</strong> di navbar, geser slider/parameter untuk menunjukkan perubahan skor ORISINIL vs DEEPFAKE.</p>
+        <p class="script-text">
+          "Sebelum masuk ke deteksi file asli, SINTESA juga menyediakan halaman <strong>Simulasi Probabilitas</strong>. Halaman ini berfungsi sebagai sarana edukasi interaktif agar pengguna memahami bagaimana model membentuk skor <em>confidence</em>, probabilitas <em>ORISINIL</em> vs <em>DEEPFAKE</em>, serta bagaimana tingkat risiko ditentukan — tanpa harus mengunggah media terlebih dahulu."
+        </p>
+        <p class="transition-note">Transisi ke Pembicara 2: "Selanjutnya, bagaimana SINTESA mendeteksi keaslian gambar secara nyata akan didemokan oleh rekan saya."</p>
+      </div>
+    </article>
+
+    <!-- PEMBICARA 2 -->
+    <article class="speaker-section" data-speaker="p2">
+      <div class="speaker-header">
+        <div class="speaker-title">
+          <div class="avatar">P2</div>
+          <div>
+            <h2>Pembicara 2 — Demo Deteksi Gambar &amp; Analisis ELA</h2>
+            <p>Mekanisme model Vision, ensemble forensik + EXIF, dan live demo gambar asli vs deepfake</p>
+          </div>
+        </div>
+        <span class="duration-pill">Durasi: ± 3.5 – 4 Menit</span>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-action">Aksi Layar</span>
+          <span class="step-name">1. Klik Tab "Deteksi Media" → Pastikan Mode "Deteksi Gambar"</span>
+        </div>
+        <p class="action-note">Tunjukkan area <em>drag-and-drop</em> (mendukung JPG, PNG, WEBP hingga 10 MB).</p>
+        <p class="script-text">
+          "Terima kasih. Sekarang kita masuk ke modul <strong>Deteksi Gambar</strong>.
+          Di balik layar, gambar yang diunggah akan diproses oleh model <em>Vision</em> <code>umm-maybe/AI-image-detector</code> dengan bobot utama 82%, lalu digabungkan dengan 18% analisis forensik multi-modal — meliputi spektrum frekuensi 2D FFT, <em>noise residual</em>, saturasi warna, serta pengecekan metadata EXIF kamera asli untuk meminimalkan <em>false-positive</em> pada foto kamera sungguhan."
+        </p>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-action">Aksi Layar</span>
+          <span class="step-name">2. Live Demo: Uji Gambar Asli &amp; Gambar AI/Deepfake</span>
+        </div>
+        <p class="action-note">Unggah foto kamera asli → klik <strong>Jalankan Analisis Forensik</strong> → tunjukkan hasil <strong>ORISINIL</strong>. Lalu klik <strong>Reset Form</strong>, unggah gambar AI/deepfake → jalankan analisis → tunjukkan hasil <strong>DEEPFAKE</strong> dan gambar <strong>ELA</strong>.</p>
+        <p class="script-text">
+          "Mari kita lihat langsung hasilnya. Ketika kita menguji foto kamera asli, sistem mengklasifikasikannya sebagai <strong>ORISINIL</strong> dengan tingkat keyakinan dan probabilitas yang jelas.
+          Sekarang, kita uji dengan gambar hasil generasi AI. Dengan ambang batas klasifikasi 55%, sistem mendeteksi ini sebagai <strong>DEEPFAKE</strong> dengan label risiko yang sesuai.
+          Di bagian bawah, SINTESA juga menghasilkan visualisasi <strong>Error Level Analysis (ELA)</strong> untuk memperlihatkan area dengan perbedaan tingkat kompresi JPEG."
+        </p>
+        <p class="transition-note">Transisi ke Pembicara 3: "Setelah gambar, berikutnya adalah deteksi audio dan bagaimana Asisten AI membantu pengguna, yang akan dijelaskan oleh rekan saya."</p>
+      </div>
+    </article>
+
+    <!-- PEMBICARA 3 -->
+    <article class="speaker-section" data-speaker="p3">
+      <div class="speaker-header">
+        <div class="speaker-title">
+          <div class="avatar">P3</div>
+          <div>
+            <h2>Pembicara 3 — Demo Deteksi Audio, Spectrogram &amp; Asisten AI</h2>
+            <p>Rekam suara langsung, Wav2Vec2 + heuristik akustik, Mel-Spectrogram, SINTESA Assistant, dan penutup</p>
+          </div>
+        </div>
+        <span class="duration-pill">Durasi: ± 3.5 – 4 Menit</span>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-action">Aksi Layar</span>
+          <span class="step-name">1. Klik Mode "Deteksi Audio" → Demo Rekam Suara Langsung</span>
+        </div>
+        <p class="action-note">Klik <strong>Rekam Suara Langsung (Mikrofon)</strong>, bicara 3–5 detik, hentikan rekaman (otomatis menjadi <code>rekaman-mikrofon.wav</code>), lalu klik <strong>Jalankan Analisis Forensik</strong>.</p>
+        <p class="script-text">
+          "Terima kasih. Pada modul <strong>Deteksi Audio</strong>, pengguna tidak hanya bisa mengunggah file audio (WAV, MP3, OGG, FLAC, WEBM), tetapi juga bisa merekam suara langsung dari browser.
+          Rekaman mikrofon diambil tanpa filter <em>noise suppression</em> browser dan langsung dikonversi menjadi format <code>.wav</code> 16-bit PCM di sisi klien agar akurat saat dianalisis oleh model <strong>Wav2Vec2</strong> (<code>MelodyMachine/Deepfake-audio-detection-V2</code>) dan analisis heuristik akustik di backend."
+        </p>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-action">Aksi Layar</span>
+          <span class="step-name">2. Tunjukkan Mel-Spectrogram &amp; Panel Asisten Forensik AI</span>
+        </div>
+        <p class="action-note">Gulir ke visualisasi <strong>Mel-Spectrogram Frekuensi</strong>, lalu tunjukkan panel kanan <strong>Asisten Forensik AI</strong> dan coba klik salah satu <em>prompt</em> cepat (misal: <em>"Ciri penipuan voice cloning?"</em>).</p>
+        <p class="script-text">
+          "Setelah analisis selesai, sistem menampilkan visualisasi <strong>Mel-Spectrogram Frekuensi</strong> untuk melihat distribusi energi suara.
+          Di sebelah kanan, <strong>Asisten Forensik AI</strong> secara otomatis membaca konteks hasil deteksi dan memberikan ringkasan mitigasi yang padat dan langsung ke inti. Jika layanan LLM eksternal sedang antre, sistem tetap aman karena dilengkapi mekanisme <em>retry</em> dan <em>local fallback</em>. Pengguna juga bisa langsung berdiskusi terkait langkah verifikasi <em>e-KYC</em>."
+        </p>
+      </div>
+
+      <div class="cue-block">
+        <div class="cue-meta">
+          <span class="tag-talk">Penutup</span>
+          <span class="step-name">3. Kesimpulan &amp; Sesi Tanya Jawab</span>
+        </div>
+        <p class="script-text">
+          "Sebagai penutup, SINTESA bersifat probabilistik dan bukan bukti tunggal yang mutlak — hasil deteksi tetap perlu dipadukan dengan verifikasi silang melalui saluran resmi.
+          Sekian presentasi dan demo dari kelompok kami. Terima kasih atas perhatiannya, kami persilakan jika ada pertanyaan."
+        </p>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    function filterSpeaker(speakerId, btn) {
+      document.querySelectorAll('.filter-group button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.speaker-section').forEach((section) => {
+        if (speakerId === 'all' || section.dataset.speaker === speakerId) {
+          section.classList.remove('hidden');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+</body>
+</html>
